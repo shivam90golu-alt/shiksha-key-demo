@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHIKSHA KEY | Academic Operations</title>
+<style>
+:root{--navy:#142b4a;--blue:#2864dc;--bg:#f3f6fb;--ink:#172338;--muted:#718096;--line:#e3e9f2;--green:#16865b;--amber:#b7791f;--red:#c24141}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Arial,sans-serif}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#10243d;color:white;padding:24px 16px;flex-shrink:0}
+.brand{font-size:22px;font-weight:800;letter-spacing:.8px}.brand small{display:block;font-size:10px;letter-spacing:1.8px;color:#9fb3ce;margin-top:4px}
+.nav{margin-top:34px;display:grid;gap:7px}.nav button{border:0;background:transparent;color:#c5d2e3;text-align:left;padding:12px 13px;border-radius:9px;cursor:pointer;font-size:14px}.nav button.active,.nav button:hover{background:#24466f;color:#fff}
+.side-note{margin-top:35px;color:#9fb3ce;font-size:11px;line-height:1.6}
+.main{flex:1;min-width:0}.top{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+.top strong{font-size:15px}.user{background:#e8efff;color:#244c9b;border-radius:30px;padding:8px 12px;font-weight:700}
+.content{padding:28px;max-width:1400px;margin:auto}.eyebrow{color:var(--blue);font-weight:800;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+h1{margin:5px 0 5px;font-size:27px}.sub{color:var(--muted);margin:0 0 23px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat,.panel,.studio-card{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px #18365a08}
+.stat{padding:17px}.stat label{color:var(--muted);font-size:12px}.stat b{display:block;font-size:27px;margin-top:6px}
+.panel{padding:19px;margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel h3{margin:0;font-size:16px}
+.studios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.studio-card{padding:16px;cursor:pointer;transition:.15s;border:1px solid var(--line)}.studio-card:hover{transform:translateY(-2px);border-color:#9bb8ef;box-shadow:0 7px 18px #18365a12}
+.studio-top{display:flex;justify-content:space-between;align-items:center}.studio-name{font-size:16px;font-weight:800}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;background:var(--green)}
+.status{font-size:11px;font-weight:700;color:var(--green);background:#e9f7f0;padding:5px 8px;border-radius:20px}.status.busy{color:var(--amber);background:#fff5df}
+.studio-meta{margin-top:13px;color:var(--muted);font-size:12px}.studio-teacher{font-weight:700;color:var(--ink);margin-top:5px}
+button.primary,.btn{border:0;background:var(--blue);color:white;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer}.btn.secondary{background:#edf2fa;color:#28415f}.btn.small{padding:7px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:#63738b;font-size:11px;text-transform:uppercase;letter-spacing:.5px;background:#f7f9fc}td,th{padding:12px 10px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#e9f7f0;color:var(--green)}.pill.conflict{background:#fff0f0;color:var(--red)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}input,select{border:1px solid #d8e0eb;border-radius:8px;padding:10px;background:white;color:var(--ink);min-width:140px}
+.detail-grid{display:grid;grid-template-columns:1.1fr 2fr;gap:15px}.big-number{font-size:25px;font-weight:800;color:var(--blue)}.info-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.info{background:#f6f8fc;padding:12px;border-radius:9px}.info label{display:block;color:var(--muted);font-size:11px}.info b{display:block;margin-top:4px}
+.hidden{display:none!important}.back{border:0;background:transparent;color:var(--blue);font-weight:700;cursor:pointer;padding:0;margin-bottom:14px}
+.notice{font-size:12px;color:#72551c;background:#fff8e8;border:1px solid #f2dfb5;border-radius:9px;padding:11px;margin-top:13px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+@media(max-width:850px){.sidebar{width:190px}.stats{grid-template-columns:repeat(2,1fr)}.studios{grid-template-columns:repeat(2,1fr)}.detail-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.app{display:block}.sidebar{width:100%;padding:15px}.nav{display:flex;overflow:auto;margin-top:15px}.nav button{white-space:nowrap}.side-note{display:none}.top{padding:0 16px}.content{padding:18px}.studios{grid-template-columns:1fr 1fr}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:22px}.detail-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">SHIKSHA KEY<small>ACADEMIC OPERATIONS</small></div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+    <button data-page="studios">▣ &nbsp; Studio Control</button>
+    <button data-page="faculty">♙ &nbsp; Faculty</button>
+    <button data-page="batches">▤ &nbsp; Batch Directory</button>
+    <button data-page="schedule">▦ &nbsp; Timetable</button>
+  </nav>
+  <div class="side-note">DEMO VERSION 1.0<br>Sample data only. Not connected to company systems.</div>
+</aside>
+<main class="main">
+  <header class="top"><strong id="topTitle">Operations Overview</strong><span class="user">Demo Workspace</span></header>
+  <div class="content">
+    <section id="dashboardPage">
+      <div class="eyebrow">Overview</div><h1>Good day, Operations Team</h1><p class="sub">Monitor studios, faculty and class schedules from one place.</p>
+      <div class="stats">
+        <div class="stat"><label>Total Studios</label><b>09</b></div>
+        <div class="stat"><label>Demo Faculty</label><b id="facultyCount">08</b></div>
+        <div class="stat"><label>Classes Today</label><b id="classCount">12</b></div>
+        <div class="stat"><label>Pen Tabs</label><b>12</b></div>
+      </div>
+      <div class="panel"><div class="panel-head"><h3>Studio status</h3><button class="btn small" onclick="showPage('studios')">View all studios →</button></div><div class="studios" id="dashboardStudios"></div></div>
+      <div class="panel"><div class="panel-head"><h3>Next scheduled classes</h3><span class="pill">Today's demo plan</span></div><div id="nextClasses"></div></div>
+    </section>
+
+    <section id="studiosPage" class="hidden">
+      <div class="eyebrow">Resource management</div><h1>Studio Control</h1><p class="sub">Select any studio to view its full-day schedule and class details.</p>
+      <div class="panel"><div class="panel-head"><h3>All 9 studios</h3><span class="sub" style="margin:0">Select a card to open details</span></div><div class="studios" id="allStudios"></div></div>
+    </section>
+
+    <section id="studioDetailPage" class="hidden">
+      <button class="back" onclick="showPage('studios')">← Back to Studio Control</button>
+      <div class="eyebrow">Studio details</div><h1 id="detailTitle">Studio 01</h1><p class="sub">Daily allocation and upcoming classes</p>
+      <div class="detail-grid">
+        <div class="panel"><div class="panel-head"><h3>Studio summary</h3><span id="detailStatus" class="status">Available</span></div><div class="big-number" id="detailCount">0 classes</div><p class="sub">Scheduled for this demo day</p><div class="info-list" id="studioInfo"></div></div>
+        <div class="panel"><div class="panel-head"><h3>Full-day schedule</h3><span class="pill">Sample timetable</span></div><div id="studioSchedule"></div></div>
+      </div>
+      <div class="notice">Demo mode: class times and teacher assignments are fictional examples. Live status will require an approved timetable data source.</div>
+    </section>
+
+    <section id="facultyPage" class="hidden">
+      <div class="eyebrow">People directory</div><h1>Faculty Management</h1><p class="sub">Search demo faculty and inspect their assigned classes.</p>
+      <div class="panel"><div class="toolbar"><input id="facultySearch" placeholder="Search teacher or subject..." oninput="renderFaculty()"></div><div id="facultyTable" style="margin-top:15px"></div></div>
+    </section>
+
+    <section id="batchesPage" class="hidden">
+      <div class="eyebrow">Academic directory</div><h1>Batch Management</h1><p class="sub">Class 6–10 batch examples based on the structure in your screenshot.</p>
+      <div class="panel"><div class="toolbar"><select id="classFilter" onchange="renderBatches()"><option value="all">All classes</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><div id="batchTable" style="margin-top:15px"></div></div>
+    </section>
+
+    <section id="schedulePage" class="hidden">
+      <div class="eyebrow">Planning</div><h1>Timetable</h1><p class="sub">Filter the sample timetable by date-independent studio, faculty or shift.</p>
+      <div class="panel"><div class="toolbar"><select id="scheduleStudio" onchange="renderSchedule()"><option value="all">All studios</option></select><select id="scheduleShift" onchange="renderSchedule()"><option value="all">All shifts</option><option>Shift 1</option><option>Shift 2</option><option>Shift 3</option></select><input id="scheduleSearch" placeholder="Search faculty / batch" oninput="renderSchedule()"></div><div id="scheduleTable" style="margin-top:15px"></div></div>
+      <div class="notice">This version displays a sample timetable only. Automatic scheduling, availability rules and conflict prevention are planned for the next build.</div>
+    </section>
+  </div>
+</main>
+</div>
+<script>
+const faculty=[
+ {name:"Aarav Sharma",subject:"MATHS",code:"MTH",email:"demo.faculty1@example.com"},
+ {name:"Meera Verma",subject:"BIOLOGY",code:"BIO",email:"demo.faculty2@example.com"},
+ {name:"Kabir Singh",subject:"CHEMISTRY",code:"CHM",email:"demo.faculty3@example.com"},
+ {name:"Anaya Gupta",subject:"PHYSICS",code:"PHY",email:"demo.faculty4@example.com"},
+ {name:"Ishita Rao",subject:"SST",code:"SST",email:"demo.faculty5@example.com"},
+ {name:"Rohan Das",subject:"SCIENCE",code:"SCI",email:"demo.faculty6@example.com"},
+ {name:"Priya Nair",subject:"ENGLISH",code:"ENG",email:"demo.faculty7@example.com"},
+ {name:"Dev Malhotra",subject:"HINDI",code:"HIN",email:"demo.faculty8@example.com"}
+];
+const batches=[
+ ["Class 6","B1","B1 | Class 6 | QOT"],["Class 6","B1","B1 | Class 6 | MIP"],["Class 6","B2","B2 | Class 6 | MGP"],
+ ["Class 7","B1","B1 | Class 7 | MIP"],["Class 7","B2","B2 | Class 7 | QOT"],
+ ["Class 8","B1","B1 | Class 8 | MGP"],["Class 8","B2","B2 | Class 8 | MIP"],
+ ["Class 9","B1","B1 | Class 9 | QOT"],["Class 9","B2","B2 | Class 9 | MGP"],
+ ["Class 10","B1","B1 | Class 10 | MIP"],["Class 10","B2","B2 | Class 10 | QOT"]
+];
+const schedule=[
+ {studio:1,start:"09:00",end:"10:00",teacher:"Aarav Sharma",subject:"MATHS",cls:"Class 6",batch:"B1",shift:"Shift 1",tab:"Pen Tab 01",course:"B1 | Class 6 | QOT"},
+ {studio:1,start:"10:00",end:"11:00",teacher:"Kabir Singh",subject:"CHEMISTRY",cls:"Class 7",batch:"B1",shift:"Shift 1",tab:"Pen Tab 02",course:"B1 | Class 7 | MIP"},
+ {studio:1,start:"11:00",end:"12:00",teacher:"Meera Verma",subject:"BIOLOGY",cls:"Class 8",batch:"B2",shift:"Shift 2",tab:"Pen Tab 03",course:"B2 | Class 8 | MGP"},
+ {studio:2,start:"09:00",end:"10:00",teacher:"Anaya Gupta",subject:"PHYSICS",cls:"Class 9",batch:"B1",shift:"Shift 1",tab:"Pen Tab 04",course:"B1 | Class 9 | QOT"},
+ {studio:2,start:"10:00",end:"11:00",teacher:"Ishita Rao",subject:"SST",cls:"Class 10",batch:"B2",shift:"Shift 2",tab:"—",course:"B2 | Class 10 | QOT"},
+ {studio:3,start:"09:00",end:"10:00",teacher:"Rohan Das",subject:"SCIENCE",cls:"Class 6",batch:"B2",shift:"Shift 1",tab:"Pen Tab 05",course:"B2 | Class 6 | MGP"},
+ {studio:3,start:"10:00",end:"11:00",teacher:"Priya Nair",subject:"ENGLISH",cls:"Class 8",batch:"B1",shift:"Shift 2",tab:"—",course:"B1 | Class 8 | MGP"},
+ {studio:4,start:"12:00",end:"13:00",teacher:"Dev Malhotra",subject:"HINDI",cls:"Class 7",batch:"B2",shift:"Shift 3",tab:"Pen Tab 06",course:"B2 | Class 7 | QOT"},
+ {studio:5,start:"13:00",end:"14:00",teacher:"Aarav Sharma",subject:"MATHS",cls:"Class 10",batch:"B1",shift:"Shift 3",tab:"Pen Tab 07",course:"B1 | Class 10 | MIP"},
+ {studio:6,start:"14:00",end:"15:00",teacher:"Meera Verma",subject:"BIOLOGY",cls:"Class 9",batch:"B2",shift:"Shift 3",tab:"Pen Tab 08",course:"B2 | Class 9 | MGP"},
+ {studio:7,start:"15:00",end:"16:00",teacher:"Kabir Singh",subject:"CHEMISTRY",cls:"Class 10",batch:"B1",shift:"Shift 3",tab:"Pen Tab 09",course:"B1 | Class 10 | MIP"},
+ {studio:8,start:"16:00",end:"17:00",teacher:"Anaya Gupta",subject:"PHYSICS",cls:"Class 6",batch:"B1",shift:"Shift 3",tab:"Pen Tab 10",course:"B1 | Class 6 | QOT"}
+];
+const studioNames=Array.from({length:9},(_,i)=>i+1);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function studioRows(n){return schedule.filter(x=>x.studio===n).sort((a,b)=>a.start.localeCompare(b.start));}
+function studioCard(n){const rows=studioRows(n),busy=rows.length>0;return `<div class="studio-card" onclick="openStudio(${n})"><div class="studio-top"><span class="studio-name">▣ Studio ${String(n).padStart(2,"0")}</span><span class="status ${busy?'busy':''}">${busy?'Scheduled':'Available'}</span></div><div class="studio-meta">${rows.length} scheduled class${rows.length===1?'':'es'}</div><div class="studio-teacher">${rows[0]?esc(rows[0].teacher)+' · '+esc(rows[0].subject):'No classes assigned'}</div><div class="studio-meta">${rows[0]?rows[0].start+' – '+rows[0].end:'Free for allocation'}</div></div>`}
+function table(rows){if(!rows.length)return '<div class="empty">No records found.</div>';return `<table><thead><tr>${Object.keys(rows[0]).map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${Object.values(r).map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function showPage(page){document.querySelectorAll('.content section').forEach(s=>s.classList.add('hidden'));document.getElementById(page+'Page').classList.remove('hidden');document.getElementById('topTitle').textContent=({dashboard:'Operations Overview',studios:'Studio Control',faculty:'Faculty Management',batches:'Batch Management',schedule:'Timetable'})[page]||'Studio Details';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));}
+function openStudio(n){document.querySelectorAll('.content section').forEach(s=>s.classList.add('hidden'));document.getElementById('studioDetailPage').classList.remove('hidden');document.getElementById('topTitle').textContent='Studio '+String(n).padStart(2,'0');const rows=studioRows(n);document.getElementById('detailTitle').textContent='Studio '+String(n).padStart(2,'0');document.getElementById('detailCount').textContent=rows.length+' scheduled class'+(rows.length===1?'':'es');const st=document.getElementById('detailStatus');st.textContent=rows.length?'Scheduled':'Available';st.className='status '+(rows.length?'busy':'');const first=rows[0];document.getElementById('studioInfo').innerHTML=[['First class',first?first.start:'—'],['Last class',rows.length?rows[rows.length-1].end:'—'],['Faculty today',new Set(rows.map(r=>r.teacher)).size],['Pen Tabs used',new Set(rows.filter(r=>r.tab!=='—').map(r=>r.tab)).size]].map(x=>`<div class="info"><label>${x[0]}</label><b>${x[1]}</b></div>`).join('');document.getElementById('studioSchedule').innerHTML=rows.length?table(rows.map(r=>({Time:r.start+'–'+r.end,Faculty:r.teacher,Subject:r.subject,Batch:r.cls+' / '+r.batch,'Pen Tab':r.tab,Shift:r.shift}))):'<div class="empty">No classes scheduled for this studio.</div>';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='studios'));}
+function renderFaculty(){const q=(document.getElementById('facultySearch').value||'').toLowerCase();const rows=faculty.filter(f=>(f.name+' '+f.subject+' '+f.code).toLowerCase().includes(q)).map(f=>({Faculty:f.name,Subject:f.subject,Code:f.code,Classes:schedule.filter(s=>s.teacher===f.name).length,Email:'Demo email hidden'}));document.getElementById('facultyTable').innerHTML=table(rows);}
+function renderBatches(){const val=document.getElementById('classFilter').value;const rows=batches.filter(b=>val==='all'||b[0]===val).map(b=>({'Class':b[0],'Batch No.':b[1],'Batch Name':b[2],Courses:schedule.filter(s=>s.cls===b[0]&&s.batch===b[1]).length}));document.getElementById('batchTable').innerHTML=table(rows);}
+function renderSchedule(){const st=document.getElementById('scheduleStudio').value,sh=document.getElementById('scheduleShift').value,q=document.getElementById('scheduleSearch').value.toLowerCase();const rows=schedule.filter(r=>(st==='all'||String(r.studio)===st)&&(sh==='all'||r.shift===sh)&&(r.teacher+' '+r.cls+' '+r.batch).toLowerCase().includes(q)).sort((a,b)=>a.start.localeCompare(b.start)).map(r=>({Time:r.start+'–'+r.end,Studio:'Studio '+r.studio,Faculty:r.teacher,Subject:r.subject,Batch:r.cls+' '+r.batch,Shift:r.shift,Status:'Scheduled'}));document.getElementById('scheduleTable').innerHTML=table(rows);}
+function init(){document.getElementById('dashboardStudios').innerHTML=studioNames.slice(0,6).map(studioCard).join('');document.getElementById('allStudios').innerHTML=studioNames.map(studioCard).join('');document.getElementById('nextClasses').innerHTML=table(schedule.slice(0,5).map(r=>({Time:r.start+'–'+r.end,Studio:'Studio '+r.studio,Faculty:r.teacher,Subject:r.subject,Batch:r.cls+' '+r.batch})));document.getElementById('facultyCount').textContent=faculty.length;document.getElementById('classCount').textContent=schedule.length;document.getElementById('scheduleStudio').innerHTML+=[...studioNames].map(n=>`<option value="${n}">Studio ${n}</option>`).join('');renderFaculty();renderBatches();renderSchedule();}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+init();
+</script>
+</body>
+</html>
